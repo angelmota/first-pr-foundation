@@ -12,7 +12,7 @@ jobs:
       - name: Start Docker stack
         run: docker compose up -d --wait
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "20"
           cache: npm
