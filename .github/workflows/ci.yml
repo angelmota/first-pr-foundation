@@ -1,0 +1,147 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test API
+        working-directory: api
+        run: mvn -B verify
+
+  worker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Test worker
+        working-directory: worker
+        run: mvn -B verify
+
+  web-public:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web-public/package-lock.json
+      - run: npm ci
+        working-directory: web-public
+      - run: npm test
+        working-directory: web-public
+      - run: npm run lint
+        working-directory: web-public
+      - run: npm run build
+        working-directory: web-public
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+
+  web-admin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web-admin/package-lock.json
+      - run: npm ci
+        working-directory: web-admin
+      - run: npm test
+        working-directory: web-admin
+      - run: npm run lint
+        working-directory: web-admin
+      - run: npm run build
+        working-directory: web-admin
+        env:
+          NEXT_PUBLIC_API_URL: http://localhost:8080
+          NEXT_PUBLIC_KEYCLOAK_URL: http://localhost:8180
+          NEXT_PUBLIC_KEYCLOAK_REALM: first-pr-foundation
+          NEXT_PUBLIC_KEYCLOAK_CLIENT_ID: fpr-admin
+
+  e2e:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start Docker stack
+        run: docker compose up -d --wait
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+
+      - name: Install E2E dependencies
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: e2e
+        run: npx playwright install chromium --with-deps
+
+      - name: Run Playwright smoke tests
+        working-directory: e2e
+        env:
+          PUBLIC_BASE_URL: http://localhost:3000
+          ADMIN_BASE_URL: http://localhost:3001
+          API_BASE_URL: http://localhost:8080
+          KEYCLOAK_BASE_URL: http://localhost:8180
+        run: npm test
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v
+
+  security:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check secrets hygiene
+        run: bash scripts/check-secrets.sh
+
+      - name: npm audit (web-public)
+        working-directory: web-public
+        run: npm ci && npm audit --audit-level=high || true
+
+      - name: npm audit (web-admin)
+        working-directory: web-admin
+        run: npm ci && npm audit --audit-level=high || true
+
+      - name: npm audit (e2e)
+        working-directory: e2e
+        run: npm ci && npm audit --audit-level=high || true
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: SpotBugs (API, warn-only)
+        working-directory: api
+        run: mvn -B -DskipTests spotbugs:check || true

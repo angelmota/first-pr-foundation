@@ -1,0 +1,20 @@
+name: Async integration
+
+on:
+  workflow_dispatch:
+
+jobs:
+  async-integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start stack
+        run: docker compose up -d --wait
+
+      - name: Run async integration script
+        run: bash scripts/async-integration.sh
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v

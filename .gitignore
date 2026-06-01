@@ -1,0 +1,50 @@
+# Environment
+.env
+.env.local
+.env*.local
+
+# Java / Maven (build output — never commit)
+**/target/
+**/docker-dist/
+**/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.jar.original
+*.war
+*.log
+**/maven-archiver/
+**/maven-status/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+web-public/node_modules/
+web-public/.next/
+web-admin/node_modules/
+web-admin/.next/
+e2e/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
+e2e/blob-report/
+e2e/playwright/.cache/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Docker
+*.log
+
+# Test / coverage
+coverage/
+*.lcov

@@ -1,0 +1,13 @@
+# Use with: docker compose -f docker-compose.yml -f docker-compose.local-build.yml up --build
+# Builds Java JARs on the host first (avoids Maven inside Docker when EMFILE occurs).
+
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.local
+
+  worker:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile.local

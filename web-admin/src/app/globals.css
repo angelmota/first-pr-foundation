@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --panel: rgba(255, 255, 255, 0.92);
+  --accent: #115e59;
+  --accent-soft: #ecfdf5;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+@layer components {
+  .admin-shell {
+    @apply mx-auto w-full max-w-7xl flex-1 px-6 py-10 sm:py-12;
+  }
+
+  .admin-nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-teal-900;
+  }
+
+  .admin-nav-link-active {
+    @apply bg-teal-50 text-teal-900;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-teal-800 px-4 py-2.5 text-sm font-medium text-white shadow-sm ring-1 ring-teal-900/10 transition hover:bg-teal-700 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm ring-1 ring-slate-900/[0.04] transition hover:border-teal-200 hover:bg-teal-50/60 disabled:opacity-50;
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-50;
+  }
+
+  .link-action {
+    @apply text-sm font-medium text-teal-800 transition hover:text-teal-950;
+  }
+
+  .alert-error {
+    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700;
+  }
+
+  .alert-success {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800;
+  }
+
+  .admin-table {
+    @apply overflow-hidden rounded-2xl border border-slate-200/80 bg-white/90 shadow-sm ring-1 ring-slate-900/[0.04];
+  }
+
+  .admin-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm shadow-sm transition focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20;
+  }
+
+  .admin-input-error {
+    @apply w-full rounded-xl border border-red-300 bg-white px-3 py-2.5 text-sm shadow-sm focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500/20;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

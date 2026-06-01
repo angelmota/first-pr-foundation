@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --panel: rgba(255, 255, 255, 0.92);
+  --panel-border: rgba(226, 232, 240, 0.85);
+  --accent: #115e59;
+  --accent-soft: #ecfdf5;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+@layer components {
+  .site-shell {
+    @apply mx-auto w-full max-w-7xl px-6;
+  }
+
+  .site-page {
+    @apply site-shell py-10 sm:py-12;
+  }
+
+  .site-nav-link {
+    @apply rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50 hover:text-teal-900;
+  }
+
+  .site-nav-link-active {
+    @apply bg-teal-50 text-teal-900;
+  }
+
+  .site-header-cta {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full bg-teal-800 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white shadow-sm transition hover:bg-teal-700 sm:px-5 sm:py-2.5 sm:text-sm;
+  }
+
+  .markdown-body {
+    @apply space-y-4 text-slate-700;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "community-grants",
+    "title": "Community Grants Program",
+    "summary": "Funding for neighborhood-led projects in education, health, and civic engagement.",
+    "body_md": "## Overview\n\nThe Community Grants Program supports local organizations with awards from **$5,000 to $50,000**.",
+    "status": "PUBLISHED",
+    "published_at": "2026-01-15T10:00:00Z"
+  },
+  {
+    "slug": "partnership-network",
+    "title": "Partnership Network",
+    "summary": "Connecting nonprofits with corporate and municipal partners for shared impact.",
+    "body_md": "## About\n\nThe Partnership Network matches mission-aligned organizations.",
+    "status": "PUBLISHED",
+    "published_at": "2026-02-01T14:30:00Z"
+  },
+  {
+    "slug": "youth-leadership",
+    "title": "Youth Leadership Initiative",
+    "summary": "Draft fellowship for high-school students exploring public service careers.",
+    "body_md": "## Draft\n\nThis program page is not yet published.",
+    "status": "DRAFT"
+  }
+]

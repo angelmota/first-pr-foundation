@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="First PR Foundation">
+  <title>First PR Foundation</title>
+  <defs>
+    <linearGradient id="fpr-mark-gradient" x1="8" y1="6" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#115e59"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#fpr-mark-gradient)"/>
+  <g transform="translate(12 12)" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <circle cx="6.5" cy="6" r="2" fill="#fff" stroke="none"/>
+    <circle cx="6.5" cy="18" r="2" fill="#fff" stroke="none"/>
+    <path d="M8.5 6h4.2a2.8 2.8 0 0 1 2.8 2.8v2.4a2.8 2.8 0 0 1-2.8 2.8H8.5"/>
+    <path d="M8.5 18h4.2a2.8 2.8 0 0 0 2.8-2.8v-2.4a2.8 2.8 0 0 0-2.8-2.8H8.5"/>
+    <path d="M17 12h3.5m0 0-1.4-1.4M20.5 12l-1.4 1.4"/>
+  </g>
+</svg>

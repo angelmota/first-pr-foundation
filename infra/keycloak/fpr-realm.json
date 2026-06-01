@@ -1,0 +1,113 @@
+{
+  "realm": "first-pr-foundation",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": false,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "roles": {
+    "realm": [
+      { "name": "program_manager", "description": "CRUD programs (draft), upload assets" },
+      { "name": "comms_editor", "description": "CRUD announcements, FAQs, banners" },
+      { "name": "publisher", "description": "Publish any content type" },
+      { "name": "admin", "description": "Audit log, delete, config" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "fpr-api",
+      "name": "FPR API",
+      "enabled": true,
+      "bearerOnly": true,
+      "publicClient": false,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true
+    },
+    {
+      "clientId": "fpr-admin",
+      "name": "FPR Admin Portal",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:3001/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3001"
+      ]
+    },
+    {
+      "clientId": "fpr-public",
+      "name": "FPR Public Site",
+      "enabled": true,
+      "publicClient": true,
+      "protocol": "openid-connect",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:3000"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "pm@fpr.demo",
+      "email": "pm@fpr.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Program",
+      "lastName": "Manager",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["program_manager", "publisher"]
+    },
+    {
+      "username": "editor@fpr.demo",
+      "email": "editor@fpr.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Comms",
+      "lastName": "Editor",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["comms_editor", "publisher"]
+    },
+    {
+      "username": "admin@fpr.demo",
+      "email": "admin@fpr.demo",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "Site",
+      "lastName": "Admin",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "demo",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["admin", "program_manager", "comms_editor", "publisher"]
+    }
+  ]
+}

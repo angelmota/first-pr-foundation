@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: fpr-api
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+fpr:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://localhost:3001
+  minio:
+    endpoint: http://localhost:9000
+    presign-endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: fpr-assets
+    public-base-url: http://localhost:9000/fpr-assets
+  events:
+    exchange: fpr.events
+    audit-queue: fpr.audit
+    notifications-queue: fpr.notifications
+    revalidate-queue: fpr.revalidate
+    dead-letter-exchange: fpr.dlx
+    dead-letter-queue: fpr.dlq
+  outbox:
+    relay-delay-ms: 2000
